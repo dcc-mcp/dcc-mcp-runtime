@@ -11,7 +11,7 @@ consume the same protocol/manifest contract.
 
 ## Standard CLI path
 
-The official `dccmcp` CLI (also available as the `dcc-mcp` compatibility alias)
+The official `dccmcp` CLI (also available as the `dcc-mcp-cli` compatibility alias)
 is the standard installation and enablement path for DCC-MCP adapters. Install
 the public `dcc-mcp` Skill or the signed installer as described in the
 [official installation guide](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/getting-started.md#installation):
