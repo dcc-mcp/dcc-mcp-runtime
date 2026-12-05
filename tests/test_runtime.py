@@ -12,7 +12,7 @@ def runtime() -> RuntimeManifest:
         python_version="3.11",
         python_abi="cp311-win_amd64",
         platform="windows-x86_64",
-        dcc_mcp_core=">=0.19.13,<1.0.0",
+        dcc_mcp_core=">=0.22.2,<1.0.0",
     )
 
 
@@ -20,7 +20,7 @@ def adapter(**overrides) -> AdapterManifest:
     values = dict(
         adapter_id="capcut",
         version="0.1.0",
-        dcc_mcp_core=">=0.19.13,<1.0.0",
+        dcc_mcp_core=">=0.22.2,<1.0.0",
         python_abi="cp311-win_amd64",
         capabilities=("timeline", "media"),
         wheel_sha256=HASH,

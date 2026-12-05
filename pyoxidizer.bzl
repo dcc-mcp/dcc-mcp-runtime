@@ -1,6 +1,6 @@
 """PyOxidizer distribution for the shared external-adapter runtime.
 
-Build with `pyoxidizer build --var core_version=0.20.14`. Adapter wheels are
+Build with `pyoxidizer build --var core_version=0.22.2`. Adapter wheels are
 provided through the `DCC_MCP_RUNTIME_ADAPTER_WHEELS` build variable (a
 semicolon-separated, operator-supplied allow-list). No network or arbitrary
 commands are executed by this file.

@@ -9,7 +9,32 @@ Embedded DCC Python (Maya, Blender, Houdini, 3ds Max, etc.) is intentionally not
 injected into this runtime. Those adapters keep their host interpreter and only
 consume the same protocol/manifest contract.
 
-## Quick start
+## Standard CLI path
+
+The official `dccmcp` CLI (also available as the `dcc-mcp-cli` compatibility alias)
+is the standard installation and enablement path for DCC-MCP adapters. Install
+the public `dcc-mcp` Skill or the signed installer as described in the
+[official installation guide](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/getting-started.md#installation):
+
+```sh
+npx --yes clawhub@0.23.1 install @loonghao/dcc-mcp
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "create sphere" --dcc-type maya
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"radius":2.0}'
+```
+
+Use the slug returned by `search`; do not construct it. If `list` reports no
+instance, follow the Skill's consent-gated setup flow before enabling the
+target adapter. This repository is the shared runtime payload for external
+adapters, not a live-DCC adapter: its installation and upgrade are performed by
+the operator-approved typed plan described below, and `dccmcp` is the control
+path for verifying the enabled instance and invoking adapter tools afterwards.
+Bundled runtimes require `dcc-mcp-core>=0.22.2,<1.0.0`. Manual dependency
+installation is a development fallback, not the primary onboarding route.
+
+## Development
 
 ```powershell
 uv sync --extra dev
