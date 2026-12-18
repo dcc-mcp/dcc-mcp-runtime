@@ -1,5 +1,7 @@
 """The source-matched adapter candidate is data, not an installed Runtime."""
 
+from dataclasses import replace
+
 from dcc_mcp_runtime.handshake import negotiate
 from dcc_mcp_runtime.manifest import AdapterManifest, load_manifest
 
@@ -15,7 +17,7 @@ def test_figma_candidate_keeps_exact_wheel_and_compatibility_boundaries():
     assert candidate.signature is None
     assert candidate.host_mode == "external"
     assert candidate.python_abi == "cp311-win_amd64"
-    assert candidate.dcc_mcp_core == ">=0.22.2,<0.23"
+    assert candidate.dcc_mcp_core == ">=0.20.44,<0.21"
     assert set(candidate.capabilities) == {
         "document.read",
         "node.read",
@@ -26,6 +28,11 @@ def test_figma_candidate_keeps_exact_wheel_and_compatibility_boundaries():
         "design.blueprint.read",
     }
     declared = load_manifest("runtime/manifest.json")
+    # The pinned wheel targets Core >=0.20.44,<0.21, which has no overlap with
+    # the current runtime baseline >=0.22.2,<1.0.0; the handshake must reject it.
     assert not negotiate(declared, candidate).accepted
-    assert negotiate(declared, candidate, core_version="0.22.2").accepted
-    assert not negotiate(declared, candidate, core_version="0.23.0").accepted
+    assert not negotiate(declared, candidate, core_version="0.22.2").accepted
+    # Boundary check against a synthetic runtime that the old candidate fits.
+    legacy_runtime = replace(declared, dcc_mcp_core=">=0.20.44,<1.0.0")
+    assert negotiate(legacy_runtime, candidate, core_version="0.20.44").accepted
+    assert not negotiate(legacy_runtime, candidate, core_version="0.21.0").accepted
