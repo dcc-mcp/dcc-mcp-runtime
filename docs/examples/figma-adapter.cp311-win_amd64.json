@@ -1,7 +1,7 @@
 {
   "adapter_id": "figma",
   "version": "0.1.0",
-  "dcc_mcp_core": ">=0.20.44,<0.21",
+  "dcc_mcp_core": ">=0.22.2,<0.23",
   "python_abi": "cp311-win_amd64",
   "capabilities": [
     "document.read",

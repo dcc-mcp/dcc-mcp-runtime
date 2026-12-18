@@ -118,7 +118,8 @@ The owner subsequently supplied a canonical 63,920-byte wheel with SHA-256
 Runtime independently compared all 17 package Python/plugin files against the
 raw Git blobs at that source revision and verified all 21 hashed RECORD entries.
 The [adapter candidate](examples/figma-adapter.cp311-win_amd64.json) pins those
-actual bytes, seven declared capabilities and the unchanged Core requirement.
+actual bytes and seven declared capabilities; its Core range is aligned to the
+current Runtime baseline (`>=0.22.2,<0.23`).
 It is kept under documentation, not in the shipped `runtime/manifests` directory:
 the wheel is pure Python (`py3-none-any`, Requires-Python >=3.7), while cp311 Windows
 is still an unobserved payload target. Its null signature does not establish

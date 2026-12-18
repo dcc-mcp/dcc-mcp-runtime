@@ -15,7 +15,7 @@ def test_figma_candidate_keeps_exact_wheel_and_compatibility_boundaries():
     assert candidate.signature is None
     assert candidate.host_mode == "external"
     assert candidate.python_abi == "cp311-win_amd64"
-    assert candidate.dcc_mcp_core == ">=0.20.44,<0.21"
+    assert candidate.dcc_mcp_core == ">=0.22.2,<0.23"
     assert set(candidate.capabilities) == {
         "document.read",
         "node.read",
@@ -27,5 +27,5 @@ def test_figma_candidate_keeps_exact_wheel_and_compatibility_boundaries():
     }
     declared = load_manifest("runtime/manifest.json")
     assert not negotiate(declared, candidate).accepted
-    assert negotiate(declared, candidate, core_version="0.20.44").accepted
-    assert not negotiate(declared, candidate, core_version="0.21.0").accepted
+    assert negotiate(declared, candidate, core_version="0.22.2").accepted
+    assert not negotiate(declared, candidate, core_version="0.23.0").accepted
