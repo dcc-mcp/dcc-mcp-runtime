@@ -25,7 +25,7 @@ def bundle(tmp_path):
     manifests.mkdir(parents=True)
     (root / "runtime" / "manifest.json").write_text(json.dumps(runtime().to_dict()))
     (manifests / "figma.json").write_text(
-        json.dumps(adapter(adapter_id="figma", dcc_mcp_core=">=0.20.44,<0.21").to_dict())
+        json.dumps(adapter(adapter_id="figma", dcc_mcp_core=">=0.22.2,<0.23").to_dict())
     )
     (site / "package.py").write_text("# inert payload")
     lock = {
@@ -51,7 +51,7 @@ def bundle(tmp_path):
         "python_version": "3.11",
         "python_abi": "cp311-win_amd64",
         "versions": {
-            "dcc-mcp-core": "0.20.44",
+            "dcc-mcp-core": "0.22.2",
             "dcc-mcp-runtime": "1.0.0",
             "dcc-mcp-figma": "0.1.0",
         },
@@ -118,7 +118,7 @@ def test_probe_failure_never_produces_launch_plan(tmp_path, fault):
     elif fault == "version":
         report["versions"]["dcc-mcp-figma"] = "9.0"
     elif fault == "core":
-        report["versions"]["dcc-mcp-core"] = "0.19.13"
+        report["versions"]["dcc-mcp-core"] = "0.21.0"
     with patch("dcc_mcp_runtime.launch.subprocess.run") as run:
         run.return_value.stdout = json.dumps(report) if fault != "json" else "not json"
         if fault == "timeout":
@@ -131,10 +131,10 @@ def test_probe_failure_never_produces_launch_plan(tmp_path, fault):
 
 def test_real_core_version_must_satisfy_both_constraints():
     """Different compatible ranges work only with a concrete observed version."""
-    figma = replace(adapter(), dcc_mcp_core=">=0.20.44,<0.21")
+    figma = replace(adapter(), dcc_mcp_core=">=0.22.2,<0.23")
     assert not negotiate(runtime(), figma).accepted
-    assert negotiate(runtime(), figma, core_version="0.20.44").accepted
-    assert not negotiate(runtime(), figma, core_version="0.21.0").accepted
+    assert negotiate(runtime(), figma, core_version="0.22.2").accepted
+    assert not negotiate(runtime(), figma, core_version="0.23.0").accepted
     assert not negotiate(runtime(), figma, core_version="invalid").accepted
 
 
