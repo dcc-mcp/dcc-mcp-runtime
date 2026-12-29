@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-runtime/compare/v0.3.0...v0.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **ci:** update vx-just-toolchain reusable workflow to vx-org/vx ([#12](https://github.com/dcc-mcp/dcc-mcp-runtime/issues/12)) ([f4407bb](https://github.com/dcc-mcp/dcc-mcp-runtime/commit/f4407bbcaa44b91dc0f21e151bcb63227f80e22a)), closes [#13](https://github.com/dcc-mcp/dcc-mcp-runtime/issues/13)
+
 ## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-runtime/compare/v0.2.1...v0.3.0) (2026-12-18)
 
 
